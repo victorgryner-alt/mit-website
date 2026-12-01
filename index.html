@@ -3,415 +3,446 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GYM TRACKER PRO</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYMTRACK — PRO</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{
+ --bg:#080b0c;--panel:#101615;--panel2:#151e1b;
+ --line:#26342e;--green:#b7ff5a;--text:#f2f7f1;
+ --muted:#84938a;--red:#ff7777;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080d16;color:#f4f6fb;font-family:Arial,sans-serif}
-header{background:#111c2c;padding:22px;border-bottom:1px solid #29374b}
-.wrap{max-width:950px;margin:auto;padding:20px}
-.logo{font-size:24px;font-weight:900;letter-spacing:2px}
-.logo span{color:#51e0a4}
-.muted{color:#8999ae}
-.card{background:#111c2c;border:1px solid #29374b;border-radius:16px;padding:20px;margin:17px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.stats{background:#1b2a40;padding:17px;border-radius:12px}
-.stats strong{display:block;font-size:27px;margin-top:8px}
-h1{font-size:30px}
-h2{font-size:20px}
-button{border:0;border-radius:9px;padding:12px 16px;background:#263750;color:white;font-weight:bold;cursor:pointer;margin:3px}
-button.active,button.primary{background:#51e0a4;color:#07140e}
-button.danger{background:#642e39}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#0c1110;border-right:1px solid var(--line);padding:26px 16px;position:fixed;inset:0 auto 0 0;z-index:5}
+.brand{font-family:'Space Grotesk';font-weight:700;font-size:23px;letter-spacing:-1px;padding:8px 10px 32px}
+.brand span{color:var(--green)}
+.navtitle{font-size:10px;color:#66756c;letter-spacing:2px;font-weight:800;padding:12px}
+.nav button{width:100%;text-align:left;background:transparent;color:#9eaca3;border:0;padding:13px;border-radius:10px;margin:3px 0;font-weight:600}
+.nav button.active,.nav button:hover{background:#1b2921;color:var(--green)}
+.nav button span{margin-right:12px}
+.side-bottom{position:absolute;bottom:25px;left:20px;right:20px;background:#152019;border:1px solid #293d2d;border-radius:13px;padding:14px}
+.side-bottom strong{color:var(--green)}
+main{margin-left:235px;width:calc(100% - 235px);max-width:1450px;padding:32px 38px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.eyebrow{font-size:11px;color:var(--green);font-weight:800;letter-spacing:2px}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:'Space Grotesk';font-size:34px;margin:8px 0}
+h2{font-family:'Space Grotesk';font-size:20px}
+h3{font-size:15px}
+.muted{color:var(--muted)}
+.date{font-size:12px;color:var(--muted)}
+.avatar{width:42px;height:42px;border-radius:13px;background:var(--green);color:#10170d;display:grid;place-items:center;font-weight:900}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.metric{font-size:12px;color:var(--muted)}
+.number{font-family:'Space Grotesk';font-size:31px;font-weight:700;margin:10px 0 3px}
+.green{color:var(--green)}
+.small{font-size:11px;color:var(--muted)}
+.dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:15px;margin-top:16px}
+.hero{background:linear-gradient(120deg,#1d3020,#111a15);border:1px solid #395037;border-radius:18px;padding:25px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:35px solid #b7ff5a12;right:-60px;top:-75px}
+.hero h2{font-size:26px;max-width:350px}
+.hero button,.primary{background:var(--green);color:#10170c;border:0;border-radius:10px;padding:13px 18px;font-weight:800}
+.secondary{background:#202b25;color:#d9e8dc;border:1px solid #34463a;border-radius:9px;padding:11px 14px}
+.danger{background:#351c20;color:#ff9999;border:1px solid #633238;border-radius:9px;padding:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.progress{height:8px;border-radius:20px;background:#26312b;overflow:hidden;margin:13px 0}
+.progress div{height:100%;background:var(--green);border-radius:20px;transition:.3s}
+.section{margin-top:22px}
+.listitem{padding:14px 0;border-bottom:1px solid var(--line)}
+.listitem:last-child{border:0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.progress{height:10px;background:#28374d;border-radius:20px;overflow:hidden;margin:12px 0}
-.bar{height:100%;width:0;background:#51e0a4;transition:.3s}
-.exercise{padding:15px 0;border-bottom:1px solid #29374b}
+.tabs button{background:#151e19;color:#a6b4a8;border:1px solid var(--line);padding:12px 19px;border-radius:10px}
+.tabs button.active{background:var(--green);color:#10170c;border-color:var(--green);font-weight:800}
+.exercise{padding:17px 0;border-bottom:1px solid var(--line)}
 .exercise:last-child{border:0}
-.exercise-top{display:flex;gap:10px;align-items:center}
-.exercise-top strong{color:#51e0a4}
-.exercise small{display:block;color:#94a3b8;margin:6px 0 0 28px}
-.sets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0 28px}
-.sets label{background:#1b2a40;padding:9px;border-radius:8px;font-size:13px}
-input[type=checkbox]{accent-color:#51e0a4}
-.sets input{width:16px;height:16px}
-.day{display:flex;justify-content:space-between;padding:14px;background:#1b2a40;border-radius:9px;margin:8px 0}
-.today{border:1px solid #51e0a4}
-.tag{color:#51e0a4;font-size:12px;font-weight:bold}
-.photo-box{background:#1b2a40;border-radius:12px;padding:12px;min-width:0}
-.photo-box img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;margin-top:10px}
-.photo-box input{width:100%;font-size:11px;margin-top:10px}
-input[type=time]{background:#1b2a40;color:white;padding:12px;border:1px solid #40516b;border-radius:9px}
-.note{font-size:12px;color:#8999ae}
-footer{text-align:center;color:#718096;padding:30px}
-@media(max-width:500px){
- .wrap{padding:12px}
+.exercise-title{font-weight:800}
+.sets{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.set{background:#18221c;border:1px solid #29382e;border-radius:9px;padding:10px;font-size:12px}
+.set input{accent-color:var(--green)}
+.set input:checked+span{color:var(--green)}
+.set input{width:15px;height:15px}
+.weight{width:65px;background:#080e0b;color:white;border:1px solid #35443a;padding:6px;border-radius:6px}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table td,.table th{text-align:left;padding:13px;border-bottom:1px solid var(--line)}
+.table th{color:var(--muted);font-size:11px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.photo{background:#131c17;border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}
+.photo img{width:100%;height:230px;object-fit:cover;border-radius:9px;margin-top:12px}
+.photo input{width:100%;font-size:11px;margin-top:12px}
+.photo label{font-weight:800;color:var(--green)}
+input[type=time],input[type=text],input[type=date]{background:#18221c;color:white;border:1px solid #34443a;padding:11px;border-radius:8px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.calday{background:#17201b;border-radius:9px;padding:12px 3px;text-align:center;font-size:12px}
+.calday.done{background:#293f27;color:var(--green)}
+.calday.today{border:1px solid var(--green)}
+.badge{color:var(--green);font-size:11px;font-weight:800}
+.hidden{display:none!important}
+.mobilebar{display:none}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:850px){
+ .sidebar{width:70px;padding:20px 8px}
+ .brand{font-size:0;padding:10px 5px 30px}
+ .brand span{font-size:20px}
+ .navtitle,.nav button .label,.side-bottom{display:none}
+ .nav button{text-align:center;font-size:19px;padding:13px 4px}
+ .nav button span{margin:0}
+ main{margin-left:70px;width:calc(100% - 70px);padding:22px 15px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .dashboard-grid{grid-template-columns:1fr}
+ .photo-grid{grid-template-columns:1fr}
+ .photo img{height:300px}
+}
+@media(max-width:480px){
+ main{padding:18px 11px}
+ h1{font-size:27px}
+ .number{font-size:25px}
  .card{padding:15px}
- h1{font-size:25px}
- .grid{gap:9px}
- .stats{padding:12px}
+ .calendar{gap:4px}
+ .calday{padding:10px 1px;font-size:10px}
 }
 </style>
 </head>
 <body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">GYM<span>TRACK.</span></div>
+ <div class="navtitle">MENU</div>
+ <nav class="nav">
+  <button class="active" onclick="page('home',this)"><span>◫</span><span class="label">Dashboard</span></button>
+  <button onclick="page('workout',this)"><span>⚡</span><span class="label">Træning</span></button>
+  <button onclick="page('photos',this)"><span>▣</span><span class="label">Progress Photos</span></button>
+  <button onclick="page('stats',this)"><span>↗</span><span class="label">Statistik</span></button>
+  <button onclick="page('settings',this)"><span>⚙</span><span class="label">Indstillinger</span></button>
+ </nav>
+ <div class="side-bottom"><strong>STAY CONSISTENT.</strong><p class="note">Small steps. Big results.</p></div>
+</aside>
 
-<header>
-<div class="wrap">
-<div class="logo">GYM<span>TRACKER PRO.</span></div>
-<p class="muted">YOUR TRAINING. YOUR PROGRESS.</p>
-</div>
-</header>
+<main>
+ <div class="top">
+  <div><div class="eyebrow">YOUR FITNESS SPACE</div><h1 id="greeting">Welcome back.</h1><div class="date" id="date"></div></div>
+  <div class="avatar">GYM</div>
+ </div>
 
-<main class="wrap">
+ <section id="home" class="page active">
+  <div class="grid">
+   <div class="card"><div class="metric">WORKOUTS COMPLETED</div><div class="number" id="statWorkouts">0</div><div class="small">Alle tider</div></div>
+   <div class="card"><div class="metric">SETS COMPLETED</div><div class="number green" id="statSets">0</div><div class="small">Samlet antal sæt</div></div>
+   <div class="card"><div class="metric">THIS WEEK</div><div class="number" id="statWeek">0/3</div><div class="small">Træninger</div></div>
+   <div class="card"><div class="metric">STREAK</div><div class="number green" id="streak">0 🔥</div><div class="small">Træningsdage</div></div>
+  </div>
+  <div class="dashboard-grid">
+   <div class="hero">
+    <div class="eyebrow">TODAY'S MISSION</div>
+    <h2 id="heroTitle">Ready to get stronger?</h2>
+    <p class="muted" id="heroDesc">Din næste træning venter.</p>
+    <button onclick="pageById('workout')">START WORKOUT →</button>
+   </div>
+   <div class="card">
+    <div class="row"><h2>Today's progress</h2><span class="badge" id="homePct">0%</span></div>
+    <div class="progress"><div id="homeBar"></div></div>
+    <p class="note" id="homeProgress">Du har ikke startet endnu.</p>
+    <button class="secondary" onclick="pageById('workout')">Se træning</button>
+   </div>
+  </div>
+  <div class="card section">
+   <div class="row"><h2>Weekly schedule</h2><span class="badge">3 DAYS / WEEK</span></div>
+   <div id="schedule"></div>
+  </div>
+  <div class="card section">
+   <h2>Monthly calendar</h2>
+   <div class="calendar" id="calendar"></div>
+  </div>
+ </section>
 
-<h1>Let's get stronger. 💪</h1>
-<p class="muted" id="today"></p>
+ <section id="workout" class="page">
+  <div class="eyebrow">TRAINING PLAN</div><h1>Your workouts.</h1>
+  <p class="muted">Mandag · Onsdag · Fredag</p>
+  <div class="tabs">
+   <button class="active" onclick="choose('A',this)">MONDAY</button>
+   <button onclick="choose('B',this)">WEDNESDAY</button>
+   <button onclick="choose('C',this)">FRIDAY</button>
+  </div>
+  <div class="card">
+   <div class="row"><h2 id="workTitle">Monday — A</h2><span class="badge" id="workPct">0%</span></div>
+   <div class="progress"><div id="workBar"></div></div>
+   <p class="note">Kryds hvert sæt af. Du kan også registrere vægten.</p>
+   <div id="exerciseList"></div>
+   <br><button class="primary" onclick="completeWorkout()">FINISH WORKOUT ✓</button>
+   <button class="secondary" onclick="resetWorkout()">Reset</button>
+  </div>
+ </section>
 
-<div class="grid">
-<div class="stats">Træninger gennemført<strong id="workouts">0</strong></div>
-<div class="stats">Dagens fremgang<strong id="percent">0%</strong></div>
-<div class="stats">Sæt gennemført<strong id="completed">0</strong></div>
-<div class="stats">Træningsdage<strong>3 / uge</strong></div>
-</div>
+ <section id="photos" class="page">
+  <div class="eyebrow">YOUR TRANSFORMATION</div><h1>Progress photos.</h1>
+  <p class="muted">Tag billeder under samme lys og fra samme vinkel for at sammenligne udviklingen.</p>
+  <div class="card">
+   <div class="row"><h2>Your timeline</h2><span class="badge">PRIVATE</span></div>
+   <div class="photo-grid" id="photoGrid"></div>
+   <p class="note">Billeder gemmes lokalt i din browser. De uploades ikke til en server.</p>
+   <button class="primary" onclick="compare()">COMPARE PHOTOS →</button>
+   <div id="comparison" class="photo-grid section"></div>
+  </div>
+ </section>
 
-<div class="tabs">
-<button class="active" onclick="selectDay('A',this)">Mandag</button>
-<button onclick="selectDay('B',this)">Onsdag</button>
-<button onclick="selectDay('C',this)">Fredag</button>
-</div>
+ <section id="stats" class="page">
+  <div class="eyebrow">YOUR PERFORMANCE</div><h1>Statistics.</h1>
+  <div class="grid">
+   <div class="card"><div class="metric">TOTAL WORKOUTS</div><div class="number" id="sWorkouts">0</div></div>
+   <div class="card"><div class="metric">TOTAL SETS</div><div class="number green" id="sSets">0</div></div>
+  </div>
+  <div class="card section"><h2>Personal records</h2><p class="note">Registrer din bedste vægt for hver øvelse.</p><div id="records"></div></div>
+  <div class="card section"><h2>Training history</h2><div id="history"></div></div>
+ </section>
 
-<div class="card">
-<div class="tag" id="dayLabel">MANDAG</div>
-<h2>Dagens træning</h2>
-<p class="muted">Kryds hvert sæt af, når du har lavet det.</p>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<p class="note" id="progressText">0% gennemført</p>
-<div id="exerciseList"></div>
-<br>
-<button class="primary" onclick="finish()">Afslut træning ✓</button>
-<button onclick="resetDay()">Nulstil dag</button>
-</div>
-
-<div class="card">
-<h2>📅 Din ugeplan</h2>
-<div id="week"></div>
-</div>
-
-<div class="card">
-<h2>📸 PROGRESS PHOTOS</h2>
-<p class="muted">Følg din udvikling med billeder over tid.</p>
-<div class="grid" id="photoGrid"></div>
-<p class="note">Billeder gemmes privat i denne browsers lager.</p>
-<button class="primary" onclick="comparePhotos()">Sammenlign billeder</button>
-<div id="comparison" class="grid" style="margin-top:15px"></div>
-</div>
-
-<div class="card">
-<h2>📊 Din statistik</h2>
-<div class="grid">
-<div class="stats">Denne uge<strong id="weekly">0 / 3</strong></div>
-<div class="stats">Samlede sæt<strong id="totalSets">0</strong></div>
-</div>
-</div>
-
-<div class="card">
-<h2>🔔 Træningspåmindelser</h2>
-<p class="muted">Vælg hvornår du vil mindes om træning.</p>
-<input type="time" id="reminder" value="16:00">
-<br><br>
-<button class="primary" onclick="saveReminder()">Gem tidspunkt</button>
-<button onclick="enableNotifications()">Aktivér notifikationer</button>
-<p class="note" id="reminderStatus">Mandag, onsdag og fredag.</p>
-</div>
-
-<div class="card">
-<h2>📋 Før træning</h2>
-<div id="checklist"></div>
-</div>
-
-<div class="card">
-<h2>⚙️ Indstillinger</h2>
-<button class="danger" onclick="clearData()">Slet al data</button>
-</div>
-
+ <section id="settings" class="page">
+  <div class="eyebrow">CUSTOMIZE</div><h1>Settings.</h1>
+  <div class="card">
+   <h2>Workout reminders</h2>
+   <p class="note">Vælg tidspunkt for dine træningspåmindelser.</p>
+   <input type="time" id="reminderTime" value="16:00">
+   <br><br><button class="primary" onclick="saveReminder()">SAVE REMINDER</button>
+   <button class="secondary" onclick="enableNotifications()">ENABLE NOTIFICATIONS</button>
+   <p class="note" id="notifyStatus">Mandag, onsdag og fredag.</p>
+  </div>
+  <div class="card">
+   <h2>Data management</h2>
+   <p class="note">Download en sikkerhedskopi af dine træningsdata.</p>
+   <button class="secondary" onclick="backup()">DOWNLOAD BACKUP</button>
+   <br><br><button class="danger" onclick="clearData()">DELETE ALL DATA</button>
+  </div>
+ </section>
 </main>
-<footer>GYM TRACKER PRO · KEEP SHOWING UP 🔥</footer>
+</div>
 
 <script>
 const plans={
- A:{
- name:"MANDAG · TRÆNING A",
- exercises:[
+ A:{name:"Monday — A",ex:[
  ["Biceps curls","3 × 12","Biceps",3],
  ["Triceps pushdown","3 × 12","Triceps",3],
- ["Leg press","3 × 12","Ben",3],
- ["Leg curl","3 × 12","Ben",3],
- ["Plank","3 × 30 sek.","Mave",3],
- ["Reverse crunch","3 × 12","Mave",3]
- ]},
- B:{
- name:"ONSDAG · TRÆNING B",
- exercises:[
+ ["Leg press","3 × 12","Legs",3],
+ ["Leg curl","3 × 12","Legs",3],
+ ["Plank","3 × 30 sec","Abs",3],
+ ["Reverse crunch","3 × 12","Abs",3]]},
+ B:{name:"Wednesday — B",ex:[
  ["Hammer curls","3 × 12","Biceps",3],
  ["Triceps extension","3 × 12","Triceps",3],
- ["Goblet squat","3 × 12","Ben",3],
- ["Leg extension","3 × 12","Ben",3],
- ["Crunches","3 × 15","Mave",3],
- ["Side plank","2 × 25 sek.","Mave",2]
- ]},
- C:{
- name:"FREDAG · TRÆNING C",
- exercises:[
+ ["Goblet squat","3 × 12","Legs",3],
+ ["Leg extension","3 × 12","Legs",3],
+ ["Crunches","3 × 15","Abs",3],
+ ["Side plank","2 × 25 sec","Abs",2]]},
+ C:{name:"Friday — C",ex:[
  ["Biceps curls","3 × 12","Biceps",3],
  ["Triceps pushdown","3 × 12","Triceps",3],
- ["Leg press","3 × 12","Ben",3],
- ["Leg curl","3 × 12","Ben",3],
- ["Hanging knee raises","3 × 10","Mave",3],
- ["Plank","3 × 30 sek.","Mave",3]
- ]}
+ ["Leg press","3 × 12","Legs",3],
+ ["Leg curl","3 × 12","Legs",3],
+ ["Hanging knee raises","3 × 10","Abs",3],
+ ["Plank","3 × 30 sec","Abs",3]]}
 };
 
+let db=JSON.parse(localStorage.getItem("gymtrackDB")||"{}");
 let selected="A";
-let data=JSON.parse(localStorage.getItem("gympro")||"{}");
-let photos=JSON.parse(localStorage.getItem("gymphotos")||"{}");
-
-const dateKey=()=>new Date().toLocaleDateString("en-CA");
-
-function save(){
- localStorage.setItem("gympro",JSON.stringify(data));
+let photos=JSON.parse(localStorage.getItem("gymtrackPhotos")||"{}");
+const photoLabels=["NOW","1 MONTH","2 MONTHS","3 MONTHS","4 MONTHS","5 MONTHS","6 MONTHS"];
+const photoKeys=["now","m1","m2","m3","m4","m5","m6"];
+const key=()=>new Date().toLocaleDateString("en-CA");
+function save(){localStorage.setItem("gymtrackDB",JSON.stringify(db))}
+function dayData(){
+ if(!db[key()])db[key()]={A:{},B:{},C:{},finished:[]};
+ return db[key()];
 }
-
-function entry(){
- let k=dateKey();
- if(!data[k])data[k]={A:{},B:{},C:{},finished:[]};
- return data[k];
+function page(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="stats")renderStats();
 }
-
-function selectDay(day,button){
- selected=day;
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- render();
+function pageById(id){
+ let b=[...document.querySelectorAll(".nav button")].find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));
+ page(id,b);
 }
-
-function render(){
- let p=plans[selected],current=entry();
- document.getElementById("dayLabel").textContent=p.name;
+function choose(d,b){
+ selected=d;
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");renderWorkout();
+}
+function renderWorkout(){
+ let p=plans[selected],data=dayData()[selected];
+ document.getElementById("workTitle").textContent=p.name;
  let html="",total=0,done=0;
-
- p.exercises.forEach((e,i)=>{
-  let checks=current[selected][i]||[];
-  html+=`<div class="exercise">
-  <div class="exercise-top">
-  <strong>${i+1}.</strong><label><b>${e[0]}</b></label>
-  <span class="tag">${e[2]}</span></div>
-  <small>${e[1]}</small><div class="sets">`;
-
+ p.ex.forEach((e,i)=>{
+  let checks=data[i]||[];
+  html+=`<div class="exercise"><div class="row"><div><div class="exercise-title">${e[0]}</div><div class="small">${e[2]} · ${e[1]}</div></div><input class="weight" type="number" min="0" step="0.5" placeholder="kg" value="${data["w"+i]||""}" onchange="weight(${i},this.value)"></div><div class="sets">`;
   for(let s=0;s<e[3];s++){
-   total++;
-   let checked=checks.includes(s);
-   if(checked)done++;
-   html+=`<label><input type="checkbox" ${checked?"checked":""}
-   onchange="toggle(${i},${s},this.checked)"> Sæt ${s+1}</label>`;
+   total++;let on=checks.includes(s);if(on)done++;
+   html+=`<label class="set"><input type="checkbox" ${on?"checked":""} onchange="toggle(${i},${s},this.checked)"><span> SET ${s+1}</span></label>`;
   }
   html+="</div></div>";
  });
-
  document.getElementById("exerciseList").innerHTML=html;
  let pct=Math.round(done/total*100);
- document.getElementById("bar").style.width=pct+"%";
- document.getElementById("percent").textContent=pct+"%";
- document.getElementById("completed").textContent=done;
- document.getElementById("progressText").textContent=done+" / "+total+" sæt gennemført";
- updateStats();
+ document.getElementById("workPct").textContent=pct+"%";
+ document.getElementById("workBar").style.width=pct+"%";
 }
-
-function toggle(i,s,checked){
- let c=entry()[selected];
- if(!c[i])c[i]=[];
- if(checked&&!c[i].includes(s))c[i].push(s);
- if(!checked)c[i]=c[i].filter(x=>x!==s);
- entry().finished=entry().finished.filter(x=>x!==selected);
- save();render();
+function toggle(i,s,on){
+ let d=dayData()[selected];if(!d[i])d[i]=[];
+ if(on&&!d[i].includes(s))d[i].push(s);
+ if(!on)d[i]=d[i].filter(x=>x!==s);
+ dayData().finished=dayData().finished.filter(x=>x!==selected);
+ save();renderWorkout();renderDashboard();
 }
-
-function finish(){
- let p=plans[selected],c=entry()[selected];
- let complete=p.exercises.every((e,i)=>(c[i]||[]).length===e[3]);
- if(!complete){alert("Du mangler stadig nogle sæt 💪");return;}
- if(!entry().finished.includes(selected))entry().finished.push(selected);
- save();render();
- alert("Træning gennemført! Kæmpe godt arbejde 🔥");
+function weight(i,v){
+ let d=dayData()[selected];d["w"+i]=v;
+ if(v){
+  let name=plans[selected].ex[i][0];
+  db.records=db.records||{};
+  db.records[name]=Math.max(Number(db.records[name]||0),Number(v));
+ }
+ save();renderDashboard();
 }
-
-function resetDay(){
- if(confirm("Nulstil dagens træning?")){
- entry()[selected]={};
- entry().finished=entry().finished.filter(x=>x!==selected);
- save();render();
+function completeWorkout(){
+ let p=plans[selected],d=dayData()[selected];
+ if(!p.ex.every((e,i)=>(d[i]||[]).length===e[3])){
+ alert("Du mangler stadig nogle sæt. Tag dem i dit eget tempo!");return;
+ }
+ if(!dayData().finished.includes(selected))dayData().finished.push(selected);
+ save();renderDashboard();alert("WORKOUT COMPLETED! 🔥");
+}
+function resetWorkout(){
+ if(confirm("Nulstil denne træning?")){
+ dayData()[selected]={};dayData().finished=dayData().finished.filter(x=>x!==selected);
+ save();renderWorkout();renderDashboard();
  }
 }
-
-function updateStats(){
- let finished=0,sets=0,weekly=0;
- let now=new Date();
- let start=new Date(now);
- start.setDate(now.getDate()-(now.getDay()+6)%7);
- Object.entries(data).forEach(([date,v])=>{
-  finished+=v.finished.length;
-  Object.values(v).forEach(day=>{
-   if(typeof day==="object"&&!Array.isArray(day)){
-    Object.values(day).forEach(arr=>{
-     if(Array.isArray(arr))sets+=arr.length;
-    });
-   }
+function statsData(){
+ let workouts=0,sets=0,week=0;
+ let start=new Date();start.setDate(start.getDate()-(start.getDay()+6)%7);
+ Object.entries(db).forEach(([date,v])=>{
+  if(!v.finished)return;
+  workouts+=v.finished.length;
+  if(new Date(date+"T12:00:00")>=start)week+=v.finished.length;
+  ["A","B","C"].forEach(k=>{
+   Object.keys(v[k]||{}).forEach(i=>{
+    if(!isNaN(Number(i)))sets+=(v[k][i]||[]).length;
+   });
   });
-  let d=new Date(date+"T12:00:00");
-  if(d>=start&&d<=now)weekly+=v.finished.length;
  });
- document.getElementById("workouts").textContent=finished;
- document.getElementById("totalSets").textContent=sets;
- document.getElementById("weekly").textContent=weekly+" / 3";
+ return {workouts,sets,week};
 }
-
-function renderWeek(){
- let day=(new Date().getDay()+6)%7;
- let schedule=[
- ["Mandag","A",0],["Tirsdag","Hviledag",1],
- ["Onsdag","B",2],["Torsdag","Hviledag",3],
- ["Fredag","C",4],["Lørdag","Hviledag",5],
- ["Søndag","Hviledag",6]
- ];
- document.getElementById("week").innerHTML=schedule.map(x=>
- `<div class="day ${day===x[2]?"today":""}">
- <span>${x[0]} ${day===x[2]?"← I dag":""}</span>
- <span class="tag">${x[1]}</span></div>`).join("");
+function renderDashboard(){
+ let s=statsData();
+ document.getElementById("statWorkouts").textContent=s.workouts;
+ document.getElementById("statSets").textContent=s.sets;
+ document.getElementById("statWeek").textContent=s.week+"/3";
+ document.getElementById("streak").textContent=s.workouts? "🔥 "+s.workouts:"0";
+ let day=new Date().getDay();
+ let map={1:"A",3:"B",5:"C"};
+ let type=map[day];
+ document.getElementById("heroTitle").textContent=type?plans[type].name:"Recovery day.";
+ document.getElementById("heroDesc").textContent=type?"Dagens mission er klar.":"Hvile er også en del af træningen.";
+ let d=dayData(),p=type?plans[type]:null,done=0,total=0;
+ if(p)p.ex.forEach((e,i)=>{total+=e[3];done+=(d[type][i]||[]).length});
+ let pct=total?Math.round(done/total*100):0;
+ document.getElementById("homePct").textContent=pct+"%";
+ document.getElementById("homeBar").style.width=pct+"%";
+ document.getElementById("homeProgress").textContent=total?done+" af "+total+" sæt færdige":"Tag en hviledag eller forbered din næste træning.";
+ let schedule=[["Monday","A"],["Tuesday","REST"],["Wednesday","B"],["Thursday","REST"],["Friday","C"],["Saturday","REST"],["Sunday","REST"]];
+ document.getElementById("schedule").innerHTML=schedule.map(([name,t])=>`<div class="listitem row"><b>${name}</b><span class="badge">${t==="REST"?"RECOVERY":t+" WORKOUT"}</span></div>`).join("");
+ renderCalendar();
 }
-
-// BILLEDER
-const photoTypes=[
- ["now","NU"],
- ["month1","1 MÅNED"],
- ["month2","2 MÅNEDER"]
-];
-
+function renderCalendar(){
+ let n=new Date(),first=new Date(n.getFullYear(),n.getMonth(),1),days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+ let html=["M","T","O","T","F","L","S"].map(x=>`<div class="calday">${x}</div>`).join("");
+ for(let i=0;i<(first.getDay()+6)%7;i++)html+='<div></div>';
+ for(let i=1;i<=days;i++){
+  let d=new Date(n.getFullYear(),n.getMonth(),i).toLocaleDateString("en-CA");
+  let done=db[d]?.finished?.length;
+  let today=i===n.getDate();
+  html+=`<div class="calday ${done?"done":""} ${today?"today":""}">${i}${done?" ✓":""}</div>`;
+ }
+ document.getElementById("calendar").innerHTML=html;
+}
 function renderPhotos(){
- document.getElementById("photoGrid").innerHTML=photoTypes.map(([id,name])=>`
- <div class="photo-box">
- <b>${name}</b>
- <input type="file" accept="image/*" onchange="uploadPhoto('${id}',this)">
- <div id="preview-${id}"></div>
+ document.getElementById("photoGrid").innerHTML=photoKeys.map((k,i)=>`
+ <div class="photo"><label>${photoLabels[i]}</label>
+ <input type="file" accept="image/*" onchange="uploadPhoto('${k}',this)">
+ <div id="prev-${k}">${photos[k]?`<img src="${photos[k]}">`:'<div class="small" style="padding:35px 0">No photo uploaded</div>'}</div>
  </div>`).join("");
-
- photoTypes.forEach(([id])=>{
-  if(photos[id])showPhoto(id);
- });
 }
-
-function uploadPhoto(id,input){
- const file=input.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){
-  alert("Vælg et billede.");
-  return;
- }
-
- const reader=new FileReader();
- reader.onload=()=>{
-  const img=new Image();
+function uploadPhoto(k,input){
+ let f=input.files[0];if(!f)return;
+ if(!f.type.startsWith("image/"))return alert("Vælg et billede.");
+ let r=new FileReader();
+ r.onload=()=>{
+  let img=new Image();
   img.onload=()=>{
-   const canvas=document.createElement("canvas");
-   const scale=Math.min(800/img.width,800/img.height,1);
-   canvas.width=Math.round(img.width*scale);
-   canvas.height=Math.round(img.height*scale);
-   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-   photos[id]=canvas.toDataURL("image/jpeg",0.7);
-   try{
-    localStorage.setItem("gymphotos",JSON.stringify(photos));
-    showPhoto(id);
-    alert("Dit billede er gemt 📸");
-   }catch(e){
-    delete photos[id];
-    alert("Billedlageret er fyldt. Slet et gammelt billede eller brug et mindre billede.");
-   }
+   let c=document.createElement("canvas"),scale=Math.min(750/img.width,750/img.height,1);
+   c.width=img.width*scale;c.height=img.height*scale;
+   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+   photos[k]=c.toDataURL("image/jpeg",.7);
+   try{localStorage.setItem("gymtrackPhotos",JSON.stringify(photos));renderPhotos();alert("Billedet er gemt!")}
+   catch(e){delete photos[k];alert("Lageret er fuldt. Prøv et mindre billede.");}
   };
-  img.src=reader.result;
+  img.src=r.result;
  };
- reader.readAsDataURL(file);
+ r.readAsDataURL(f);
 }
-
-function showPhoto(id){
- document.getElementById("preview-"+id).innerHTML=
- `<img src="${photos[id]}" alt="Progress billede">`;
+function compare(){
+ let list=photoKeys.filter(k=>photos[k]);
+ if(!list.length)return alert("Upload billeder først.");
+ document.getElementById("comparison").innerHTML=list.map(k=>`
+ <div class="photo"><b>${photoLabels[photoKeys.indexOf(k)]}</b><img src="${photos[k]}"></div>`).join("");
 }
-
-function comparePhotos(){
- let available=photoTypes.filter(([id])=>photos[id]);
- if(!available.length){
-  alert("Upload først et billede!");
-  return;
- }
- document.getElementById("comparison").innerHTML=available.map(([id,name])=>`
- <div><b>${name}</b>
- <img src="${photos[id]}" style="width:100%;border-radius:10px;margin-top:8px">
- </div>`).join("");
+function renderStats(){
+ let s=statsData();
+ document.getElementById("sWorkouts").textContent=s.workouts;
+ document.getElementById("sSets").textContent=s.sets;
+ let r=db.records||{};
+ document.getElementById("records").innerHTML=Object.keys(r).length?Object.entries(r).map(([k,v])=>`<div class="listitem row"><b>${k}</b><span class="green">${v} kg</span></div>`).join(""):"<p class='note'>Dine rekorder vises her, når du registrerer vægte.</p>";
+ let hist=Object.entries(db).filter(([k,v])=>v.finished?.length).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,20);
+ document.getElementById("history").innerHTML=hist.length?hist.map(([d,v])=>`<div class="listitem row"><b>${d}</b><span class="badge">${v.finished.join(" · ")}</span></div>`).join(""):"<p class='note'>Ingen træninger endnu.</p>";
 }
-
-// CHECKLIST
-document.getElementById("checklist").innerHTML=[
- "Drik vand","Varm op i 5-10 minutter",
- "Find dine vægte","Husk håndklæde"
- ].map(x=>`<div class="exercise"><label><input type="checkbox"> ${x}</label></div>`).join("");
-
-// PÅMINDELSER
 function saveReminder(){
- localStorage.setItem("gymtime",document.getElementById("reminder").value);
- document.getElementById("reminderStatus").textContent="Gemt: "+document.getElementById("reminder").value;
+ localStorage.setItem("gymtrackTime",document.getElementById("reminderTime").value);
+ document.getElementById("notifyStatus").textContent="Gemt: "+document.getElementById("reminderTime").value;
 }
-
 async function enableNotifications(){
- if(!("Notification" in window)){
-  alert("Din browser understøtter ikke notifikationer.");
-  return;
- }
- let permission=await Notification.requestPermission();
- document.getElementById("reminderStatus").textContent=
- permission==="granted"?"Notifikationer er tilladt 🔔":"Notifikationer er ikke tilladt.";
+ if(!("Notification" in window))return alert("Notifikationer understøttes ikke.");
+ let p=await Notification.requestPermission();
+ document.getElementById("notifyStatus").textContent=p==="granted"?"Notifikationer aktiveret.":"Tilladelse blev ikke givet.";
 }
-
 function checkReminder(){
  if(!("Notification" in window)||Notification.permission!=="granted")return;
- let n=new Date();
- if(![1,3,5].includes(n.getDay()))return;
- let time=localStorage.getItem("gymtime")||"16:00";
+ let n=new Date();if(![1,3,5].includes(n.getDay()))return;
+ let t=localStorage.getItem("gymtrackTime")||"16:00";
  let now=n.getHours().toString().padStart(2,"0")+":"+n.getMinutes().toString().padStart(2,"0");
- let key=dateKey();
- if(now===time&&localStorage.getItem("gymsent")!==key){
-  localStorage.setItem("gymsent",key);
-  new Notification("GYM TRACKER 💪",{body:"Det er træningsdag! Husk din træning 🔥"});
+ let k=key();
+ if(t===now&&localStorage.getItem("gymtrackSent")!==k){
+  localStorage.setItem("gymtrackSent",k);
+  new Notification("GYM TRACK 💪",{body:"Det er tid til din træning!"});
  }
 }
-
+function backup(){
+ let blob=new Blob([JSON.stringify({db,photos})],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="gymtrack-backup.json";a.click();URL.revokeObjectURL(a.href);
+}
 function clearData(){
- if(confirm("Slet al træningsdata og alle progressbilleder?")){
-  localStorage.removeItem("gympro");
-  localStorage.removeItem("gymphotos");
-  localStorage.removeItem("gymsent");
-  data={};photos={};
-  renderPhotos();render();compareClear();
- }
+ if(!confirm("Er du sikker? Dette sletter alle træningsdata og billeder."))return;
+ localStorage.removeItem("gymtrackDB");localStorage.removeItem("gymtrackPhotos");
+ db={};photos={};renderPhotos();renderDashboard();renderWorkout();renderStats();
 }
-function compareClear(){
- document.getElementById("comparison").innerHTML="";
-}
-
-document.getElementById("today").textContent=
-new Date().toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-
-document.getElementById("reminder").value=localStorage.getItem("gymtime")||"16:00";
-
-renderPhotos();
-renderWeek();
-render();
+let today=new Date();
+document.getElementById("date").textContent=today.toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+document.getElementById("greeting").textContent="Let's get stronger.";
+document.getElementById("reminderTime").value=localStorage.getItem("gymtrackTime")||"16:00";
+renderWorkout();renderDashboard();renderPhotos();
 setInterval(checkReminder,30000);
 </script>
 </body>
