@@ -1,255 +1,418 @@
+
 <!DOCTYPE html>
 <html lang="da">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Regnelegen – sjov matematik til 9. klasse</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<title>GYM TRACKER PRO</title>
 <style>
-:root{
-  --ink:#16206b; --paper:#f6f8ff; --grid:#d9e0ff;
-  --sun:#ffd43b; --pink:#ff5c93; --mint:#34d9ae; --sky:#7ab8ff;
-  --font:'Bricolage Grotesque',system-ui,sans-serif; --hand:'Gaegu','Comic Sans MS',cursive;
+*{box-sizing:border-box}
+body{margin:0;background:#080d16;color:#f4f6fb;font-family:Arial,sans-serif}
+header{background:#111c2c;padding:22px;border-bottom:1px solid #29374b}
+.wrap{max-width:950px;margin:auto;padding:20px}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}
+.logo span{color:#51e0a4}
+.muted{color:#8999ae}
+.card{background:#111c2c;border:1px solid #29374b;border-radius:16px;padding:20px;margin:17px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.stats{background:#1b2a40;padding:17px;border-radius:12px}
+.stats strong{display:block;font-size:27px;margin-top:8px}
+h1{font-size:30px}
+h2{font-size:20px}
+button{border:0;border-radius:9px;padding:12px 16px;background:#263750;color:white;font-weight:bold;cursor:pointer;margin:3px}
+button.active,button.primary{background:#51e0a4;color:#07140e}
+button.danger{background:#642e39}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.progress{height:10px;background:#28374d;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:#51e0a4;transition:.3s}
+.exercise{padding:15px 0;border-bottom:1px solid #29374b}
+.exercise:last-child{border:0}
+.exercise-top{display:flex;gap:10px;align-items:center}
+.exercise-top strong{color:#51e0a4}
+.exercise small{display:block;color:#94a3b8;margin:6px 0 0 28px}
+.sets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0 28px}
+.sets label{background:#1b2a40;padding:9px;border-radius:8px;font-size:13px}
+input[type=checkbox]{accent-color:#51e0a4}
+.sets input{width:16px;height:16px}
+.day{display:flex;justify-content:space-between;padding:14px;background:#1b2a40;border-radius:9px;margin:8px 0}
+.today{border:1px solid #51e0a4}
+.tag{color:#51e0a4;font-size:12px;font-weight:bold}
+.photo-box{background:#1b2a40;border-radius:12px;padding:12px;min-width:0}
+.photo-box img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;margin-top:10px}
+.photo-box input{width:100%;font-size:11px;margin-top:10px}
+input[type=time]{background:#1b2a40;color:white;padding:12px;border:1px solid #40516b;border-radius:9px}
+.note{font-size:12px;color:#8999ae}
+footer{text-align:center;color:#718096;padding:30px}
+@media(max-width:500px){
+ .wrap{padding:12px}
+ .card{padding:15px}
+ h1{font-size:25px}
+ .grid{gap:9px}
+ .stats{padding:12px}
 }
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:var(--font);color:var(--ink);background-color:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:32px 32px;line-height:1.5;
-}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-
-/* Hero */
-header{padding:48px 0 24px}
-.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.1rem;margin-bottom:40px}
-.top nav{display:flex;gap:6px;flex-wrap:wrap}
-.top nav a{font-weight:700;font-size:.9rem;text-decoration:none;padding:6px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff}
-.top nav a:hover{background:var(--sun)}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
-h1{font-size:clamp(2.8rem,8vw,5.8rem);line-height:.92;font-weight:800;letter-spacing:-.03em}
-h1 span{display:inline-block;background:var(--sun);padding:0 .12em;border:3px solid var(--ink);border-radius:14px;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink)}
-.lead{font-size:1.2rem;margin-top:22px;max-width:30ch}
-
-/* Cards */
-.card{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:24px}
-.card h2{font-size:1.6rem;line-height:1.1;margin-bottom:6px;letter-spacing:-.01em}
-.card p.sub{margin-bottom:16px;font-size:.98rem}
-.tag{font-family:var(--hand);font-size:1.35rem;display:block;margin-bottom:4px}
-.magic{background:var(--pink);color:#fff;transform:rotate(1.2deg)}
-.magic .tag{color:var(--sun)}
-.magic .out{background:#fff;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:34px;padding:50px 0 70px}
-.c1{background:var(--sun)} .c2{background:var(--mint)} .c3{background:#fff} .c4{background:var(--sky)} .c5{background:#fff;border-radius:40px 12px 40px 12px} .c6{background:var(--sun)}
-.wide{grid-column:1/-1}
-
-/* Controls */
-label{font-weight:700;display:block;margin-bottom:4px;font-size:.95rem}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
-.row>div{flex:1;min-width:90px}
-input[type=number]{width:100%;font:800 1.4rem var(--font);color:var(--ink);padding:8px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff}
-input[type=range]{width:100%;accent-color:var(--ink);height:28px}
-button{font:800 1.05rem var(--font);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 18px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
-button:hover{background:var(--sun)}
-button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
-.out{background:var(--paper);border:3px dashed var(--ink);border-radius:14px;padding:14px;min-height:64px;font-size:1.02rem}
-.big{font-size:clamp(1.5rem,5vw,2.3rem);font-weight:800;line-height:1.1;word-break:break-all}
-.steps{list-style:none;padding:0}
-.steps li{padding:3px 0}
-.steps li b{font-size:1.15rem}
-.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-svg{width:100%;height:auto;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--ink);color:#fff;border-radius:99px;padding:2px 11px;font-weight:700;font-size:.9rem}
-.fact{font-size:.9rem;margin-top:12px;font-style:italic}
-
-footer{border-top:3px solid var(--ink);background:var(--ink);color:#fff;text-align:center;padding:28px 20px;font-weight:700}
-footer span{font-family:var(--hand);font-size:1.5rem;color:var(--sun)}
-
-@media(max-width:800px){.hero{grid-template-columns:1fr}.magic{transform:none}.top{flex-direction:column;gap:14px;align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header class="wrap">
-  <div class="top">
-    <div>Regnelegen</div>
-    <nav aria-label="Spring til">
-      <a href="#gauss">Gauss</a><a href="#pyt">Pythagoras</a><a href="#ris">Ris</a><a href="#prim">Primtal</a><a href="#collatz">Collatz</a>
-    </nav>
-  </div>
-
-  <div class="hero">
-    <div>
-      <h1>Matematik<br>der er <span>sjov.</span></h1>
-      <p class="lead">Seks små regnelege til 9. klasse. Tryk, skub og find ud af, hvorfor tal opfører sig mærkeligt.</p>
-    </div>
-
-    <section class="card magic" aria-labelledby="t1">
-      <span class="tag">Tryllekunst!</span>
-      <h2 id="t1">Tankelæseren</h2>
-      <p class="sub">Vælg et helt tal. Jeg gætter, hvad du ender med.</p>
-      <div class="row">
-        <div><label for="mn">Dit tal</label><input id="mn" type="number" value="7" step="1"></div>
-        <button id="mb">Læs mine tanker</button>
-      </div>
-      <div class="out" id="mo" aria-live="polite">Skriv et tal og tryk på knappen.</div>
-    </section>
-  </div>
+<header>
+<div class="wrap">
+<div class="logo">GYM<span>TRACKER PRO.</span></div>
+<p class="muted">YOUR TRAINING. YOUR PROGRESS.</p>
+</div>
 </header>
 
 <main class="wrap">
-  <div class="grid">
 
-    <section class="card c1" id="gauss">
-      <span class="tag">Som en 10-årig geni</span>
-      <h2>Gauss' hurtige sum</h2>
-      <p class="sub">Læg tallene fra 1 til n sammen uden at regne dem alle.</p>
-      <label for="gn">n = <b id="gv">100</b></label>
-      <input id="gn" type="range" min="2" max="1000" value="100">
-      <div class="out" id="go" style="margin-top:12px"></div>
-      <p class="fact">Gauss løste 1 til 100 på få sekunder som skoledreng. Han parrede tallene: 1+100, 2+99, 3+98 …</p>
-    </section>
+<h1>Let's get stronger. 💪</h1>
+<p class="muted" id="today"></p>
 
-    <section class="card c2" id="pyt">
-      <span class="tag">Hypotenusen sladrer</span>
-      <h2>Pythagoras-maskinen</h2>
-      <p class="sub">Skriv de to korte sider i en retvinklet trekant.</p>
-      <div class="row">
-        <div><label for="pa">a</label><input id="pa" type="number" value="3" min="1" max="30"></div>
-        <div><label for="pb">b</label><input id="pb" type="number" value="4" min="1" max="30"></div>
-      </div>
-      <svg viewBox="0 0 200 120" id="ps" role="img" aria-label="Retvinklet trekant"></svg>
-      <div class="out" id="po" style="margin-top:12px"></div>
-    </section>
+<div class="grid">
+<div class="stats">Træninger gennemført<strong id="workouts">0</strong></div>
+<div class="stats">Dagens fremgang<strong id="percent">0%</strong></div>
+<div class="stats">Sæt gennemført<strong id="completed">0</strong></div>
+<div class="stats">Træningsdage<strong>3 / uge</strong></div>
+</div>
 
-    <section class="card c3 wide" id="ris">
-      <span class="tag">Det vokser vildt hurtigt</span>
-      <h2>Riskorn på skakbrættet</h2>
-      <p class="sub">Læg 1 riskorn på felt 1, 2 på felt 2, 4 på felt 3 – og bliv ved med at fordoble. Hvor mange ligger der på felt n?</p>
-      <label for="rn">Felt nummer <b id="rv">10</b></label>
-      <input id="rn" type="range" min="1" max="64" value="10">
-      <div class="out" id="ro" style="margin-top:12px"></div>
-    </section>
+<div class="tabs">
+<button class="active" onclick="selectDay('A',this)">Mandag</button>
+<button onclick="selectDay('B',this)">Onsdag</button>
+<button onclick="selectDay('C',this)">Fredag</button>
+</div>
 
-    <section class="card c4" id="prim">
-      <span class="tag">Tal-detektiv</span>
-      <h2>Primtals-tjekkeren</h2>
-      <p class="sub">Er tallet et primtal? Ellers får du dets byggeklodser.</p>
-      <div class="row">
-        <div><label for="qn">Tal</label><input id="qn" type="number" value="91" min="2" max="999999999"></div>
-        <button id="qb">Tjek</button>
-      </div>
-      <div class="out" id="qo" aria-live="polite"></div>
-      <p class="fact">91 ser ud som et primtal, men er 7 · 13. Fælden snupper mange.</p>
-    </section>
+<div class="card">
+<div class="tag" id="dayLabel">MANDAG</div>
+<h2>Dagens træning</h2>
+<p class="muted">Kryds hvert sæt af, når du har lavet det.</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p class="note" id="progressText">0% gennemført</p>
+<div id="exerciseList"></div>
+<br>
+<button class="primary" onclick="finish()">Afslut træning ✓</button>
+<button onclick="resetDay()">Nulstil dag</button>
+</div>
 
-    <section class="card c5" id="collatz">
-      <span class="tag">Uløst mysterie</span>
-      <h2>Hagl-tallene</h2>
-      <p class="sub">Er tallet lige: del med 2. Ulige: gang med 3 og læg 1 til. Alle tal ender på 1. Ingen ved hvorfor.</p>
-      <div class="row">
-        <div><label for="cn">Start</label><input id="cn" type="number" value="27" min="1" max="100000"></div>
-        <button id="cb">Start haglen</button>
-      </div>
-      <div class="out" id="co" aria-live="polite"></div>
-    </section>
+<div class="card">
+<h2>📅 Din ugeplan</h2>
+<div id="week"></div>
+</div>
 
-  </div>
+<div class="card">
+<h2>📸 PROGRESS PHOTOS</h2>
+<p class="muted">Følg din udvikling med billeder over tid.</p>
+<div class="grid" id="photoGrid"></div>
+<p class="note">Billeder gemmes privat i denne browsers lager.</p>
+<button class="primary" onclick="comparePhotos()">Sammenlign billeder</button>
+<div id="comparison" class="grid" style="margin-top:15px"></div>
+</div>
+
+<div class="card">
+<h2>📊 Din statistik</h2>
+<div class="grid">
+<div class="stats">Denne uge<strong id="weekly">0 / 3</strong></div>
+<div class="stats">Samlede sæt<strong id="totalSets">0</strong></div>
+</div>
+</div>
+
+<div class="card">
+<h2>🔔 Træningspåmindelser</h2>
+<p class="muted">Vælg hvornår du vil mindes om træning.</p>
+<input type="time" id="reminder" value="16:00">
+<br><br>
+<button class="primary" onclick="saveReminder()">Gem tidspunkt</button>
+<button onclick="enableNotifications()">Aktivér notifikationer</button>
+<p class="note" id="reminderStatus">Mandag, onsdag og fredag.</p>
+</div>
+
+<div class="card">
+<h2>📋 Før træning</h2>
+<div id="checklist"></div>
+</div>
+
+<div class="card">
+<h2>⚙️ Indstillinger</h2>
+<button class="danger" onclick="clearData()">Slet al data</button>
+</div>
+
 </main>
-
-<footer>
-  <span>Regn løs!</span><br>Lavet til 9. klasse · rør, skub og eksperimenter
-</footer>
+<footer>GYM TRACKER PRO · KEEP SHOWING UP 🔥</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const fmt=n=>n.toLocaleString('da-DK');
-const pop=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
-
-/* Tankelæser */
-$('mb').onclick=()=>{
-  const n=parseInt($('mn').value);
-  if(isNaN(n)){$('mo').textContent='Skriv et helt tal først.';return}
-  const a=n*2,b=a+10,c=b/2;
-  $('mo').innerHTML=`<ul class="steps">
-    <li>Start: <b>${n}</b></li>
-    <li>Gang med 2: <b>${a}</b></li>
-    <li>Læg 10 til: <b>${b}</b></li>
-    <li>Del med 2: <b>${c}</b></li>
-    <li>Træk dit startertal fra: <b>${c}−${n} = 5</b></li></ul>
-    <p class="big">Du fik 5!</p>
-    <p class="fact">Hemmeligheden: (2n + 10) ÷ 2 − n = n + 5 − n. Dit tal forsvinder.</p>`;
-  pop($('mo'));
+const plans={
+ A:{
+ name:"MANDAG · TRÆNING A",
+ exercises:[
+ ["Biceps curls","3 × 12","Biceps",3],
+ ["Triceps pushdown","3 × 12","Triceps",3],
+ ["Leg press","3 × 12","Ben",3],
+ ["Leg curl","3 × 12","Ben",3],
+ ["Plank","3 × 30 sek.","Mave",3],
+ ["Reverse crunch","3 × 12","Mave",3]
+ ]},
+ B:{
+ name:"ONSDAG · TRÆNING B",
+ exercises:[
+ ["Hammer curls","3 × 12","Biceps",3],
+ ["Triceps extension","3 × 12","Triceps",3],
+ ["Goblet squat","3 × 12","Ben",3],
+ ["Leg extension","3 × 12","Ben",3],
+ ["Crunches","3 × 15","Mave",3],
+ ["Side plank","2 × 25 sek.","Mave",2]
+ ]},
+ C:{
+ name:"FREDAG · TRÆNING C",
+ exercises:[
+ ["Biceps curls","3 × 12","Biceps",3],
+ ["Triceps pushdown","3 × 12","Triceps",3],
+ ["Leg press","3 × 12","Ben",3],
+ ["Leg curl","3 × 12","Ben",3],
+ ["Hanging knee raises","3 × 10","Mave",3],
+ ["Plank","3 × 30 sek.","Mave",3]
+ ]}
 };
-$('mb').click();
 
-/* Gauss */
-function gauss(){
-  const n=+$('gn').value;$('gv').textContent=n;
-  const s=n*(n+1)/2;
-  const p=n%2===0?`${n/2} par, der hver giver ${n+1}`:`${(n-1)/2} par à ${n+1} og midten ${(n+1)/2}`;
-  $('go').innerHTML=`<p class="big">${fmt(s)}</p>n · (n+1) ÷ 2 = ${n} · ${n+1} ÷ 2<br>Det er ${p}.`;
+let selected="A";
+let data=JSON.parse(localStorage.getItem("gympro")||"{}");
+let photos=JSON.parse(localStorage.getItem("gymphotos")||"{}");
+
+const dateKey=()=>new Date().toLocaleDateString("en-CA");
+
+function save(){
+ localStorage.setItem("gympro",JSON.stringify(data));
 }
-$('gn').oninput=gauss;gauss();
 
-/* Pythagoras */
-function pyt(){
-  const a=Math.max(1,+$('pa').value||1),b=Math.max(1,+$('pb').value||1);
-  const c=Math.sqrt(a*a+b*b),k=Math.min(150/Math.max(a,b),150);
-  const w=a*k,h=b*k,m=Math.max(w,h),s=Math.min(1,100/h,180/w);
-  const W=w*s,H=h*s,x0=10,y0=110;
-  $('ps').innerHTML=`<polygon points="${x0},${y0} ${x0+W},${y0} ${x0},${y0-H}" fill="#fff" stroke="#16206b" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="${x0}" y="${y0-9}" width="9" height="9" fill="none" stroke="#16206b" stroke-width="2"/>
-  <text x="${x0+W/2}" y="${y0+10}" text-anchor="middle" font-weight="800" font-size="11" fill="#16206b">a=${a}</text>
-  <text x="${x0+W+2}" y="${y0-H/2}" font-weight="800" font-size="11" fill="#16206b" display="none"></text>`;
-  const int=Number.isInteger(c);
-  $('po').innerHTML=`<p class="big">c = ${int?c:c.toFixed(2).replace('.',',')}</p>a² + b² = ${a*a} + ${b*b} = ${a*a+b*b}<br>${int?'<b>Pythagoræisk tripel!</b> Alle tre sider er hele tal.':'Prøv 3 og 4, 5 og 12 eller 8 og 15 og se, hvad der sker.'}`;
+function entry(){
+ let k=dateKey();
+ if(!data[k])data[k]={A:{},B:{},C:{},finished:[]};
+ return data[k];
 }
-$('pa').oninput=$('pb').oninput=pyt;pyt();
 
-/* Ris */
-function ris(){
-  const n=+$('rn').value;$('rv').textContent=n;
-  const f=2n**BigInt(n-1),t=2n**BigInt(n)-1n;
-  const sfx=BigInt(n)>=64?'':'';
-  $('ro').innerHTML=`<p class="big pop">${f.toLocaleString('da-DK')}</p>korn på felt ${n}. I alt på brættet indtil nu: <b>${t.toLocaleString('da-DK')}</b>.
-  <p class="fact">${n>=40?'Nu er det mere end et lastskib fuldt af ris. Felt 64 giver milliarder af tons.':n>=20?'Over en million korn. Det er en hel rispose.':'Det ser stadig uskyldigt ud … skub længere.'}</p>`;
+function selectDay(day,button){
+ selected=day;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
 }
-$('rn').oninput=ris;ris();
 
-/* Primtal */
-$('qb').onclick=()=>{
-  let n=parseInt($('qn').value);
-  if(!(n>=2)){$('qo').textContent='Vælg et helt tal på 2 eller mere.';return}
-  const f=[];let m=n;
-  for(let d=2;d*d<=m;d++)while(m%d===0){f.push(d);m/=d}
-  if(m>1)f.push(m);
-  $('qo').innerHTML=f.length===1&&f[0]===n
-   ?`<p class="big">${fmt(n)} er et primtal!</p>Det kan kun deles med 1 og sig selv.`
-   :`<p class="big">${fmt(n)} er ikke et primtal.</p>Byggeklodser:<div class="chips">${f.map(x=>`<span class="chip">${fmt(x)}</span>`).join('')}</div>`;
-  pop($('qo'));
-};
-$('qb').click();
+function render(){
+ let p=plans[selected],current=entry();
+ document.getElementById("dayLabel").textContent=p.name;
+ let html="",total=0,done=0;
 
-/* Collatz */
-$('cb').onclick=()=>{
-  let n=parseInt($('cn').value);
-  if(!(n>=1)){$('co').textContent='Vælg et helt tal på 1 eller mere.';return}
-  const seq=[n];let max=n;
-  while(n!==1&&seq.length<5000){n=n%2?3*n+1:n/2;seq.push(n);if(n>max)max=n}
-  const shown=seq.length>24?[...seq.slice(0,18),'…',...seq.slice(-3)]:seq;
-  $('co').innerHTML=`<p class="big">${seq.length-1} skridt til 1</p>Højeste punkt: <b>${fmt(max)}</b>
-  <div class="chips" style="margin-top:8px">${shown.map(x=>`<span class="chip">${typeof x==='number'?fmt(x):x}</span>`).join('')}</div>`;
-  pop($('co'));
-};
-$('cb').click();
+ p.exercises.forEach((e,i)=>{
+  let checks=current[selected][i]||[];
+  html+=`<div class="exercise">
+  <div class="exercise-top">
+  <strong>${i+1}.</strong><label><b>${e[0]}</b></label>
+  <span class="tag">${e[2]}</span></div>
+  <small>${e[1]}</small><div class="sets">`;
+
+  for(let s=0;s<e[3];s++){
+   total++;
+   let checked=checks.includes(s);
+   if(checked)done++;
+   html+=`<label><input type="checkbox" ${checked?"checked":""}
+   onchange="toggle(${i},${s},this.checked)"> Sæt ${s+1}</label>`;
+  }
+  html+="</div></div>";
+ });
+
+ document.getElementById("exerciseList").innerHTML=html;
+ let pct=Math.round(done/total*100);
+ document.getElementById("bar").style.width=pct+"%";
+ document.getElementById("percent").textContent=pct+"%";
+ document.getElementById("completed").textContent=done;
+ document.getElementById("progressText").textContent=done+" / "+total+" sæt gennemført";
+ updateStats();
+}
+
+function toggle(i,s,checked){
+ let c=entry()[selected];
+ if(!c[i])c[i]=[];
+ if(checked&&!c[i].includes(s))c[i].push(s);
+ if(!checked)c[i]=c[i].filter(x=>x!==s);
+ entry().finished=entry().finished.filter(x=>x!==selected);
+ save();render();
+}
+
+function finish(){
+ let p=plans[selected],c=entry()[selected];
+ let complete=p.exercises.every((e,i)=>(c[i]||[]).length===e[3]);
+ if(!complete){alert("Du mangler stadig nogle sæt 💪");return;}
+ if(!entry().finished.includes(selected))entry().finished.push(selected);
+ save();render();
+ alert("Træning gennemført! Kæmpe godt arbejde 🔥");
+}
+
+function resetDay(){
+ if(confirm("Nulstil dagens træning?")){
+ entry()[selected]={};
+ entry().finished=entry().finished.filter(x=>x!==selected);
+ save();render();
+ }
+}
+
+function updateStats(){
+ let finished=0,sets=0,weekly=0;
+ let now=new Date();
+ let start=new Date(now);
+ start.setDate(now.getDate()-(now.getDay()+6)%7);
+ Object.entries(data).forEach(([date,v])=>{
+  finished+=v.finished.length;
+  Object.values(v).forEach(day=>{
+   if(typeof day==="object"&&!Array.isArray(day)){
+    Object.values(day).forEach(arr=>{
+     if(Array.isArray(arr))sets+=arr.length;
+    });
+   }
+  });
+  let d=new Date(date+"T12:00:00");
+  if(d>=start&&d<=now)weekly+=v.finished.length;
+ });
+ document.getElementById("workouts").textContent=finished;
+ document.getElementById("totalSets").textContent=sets;
+ document.getElementById("weekly").textContent=weekly+" / 3";
+}
+
+function renderWeek(){
+ let day=(new Date().getDay()+6)%7;
+ let schedule=[
+ ["Mandag","A",0],["Tirsdag","Hviledag",1],
+ ["Onsdag","B",2],["Torsdag","Hviledag",3],
+ ["Fredag","C",4],["Lørdag","Hviledag",5],
+ ["Søndag","Hviledag",6]
+ ];
+ document.getElementById("week").innerHTML=schedule.map(x=>
+ `<div class="day ${day===x[2]?"today":""}">
+ <span>${x[0]} ${day===x[2]?"← I dag":""}</span>
+ <span class="tag">${x[1]}</span></div>`).join("");
+}
+
+// BILLEDER
+const photoTypes=[
+ ["now","NU"],
+ ["month1","1 MÅNED"],
+ ["month2","2 MÅNEDER"]
+];
+
+function renderPhotos(){
+ document.getElementById("photoGrid").innerHTML=photoTypes.map(([id,name])=>`
+ <div class="photo-box">
+ <b>${name}</b>
+ <input type="file" accept="image/*" onchange="uploadPhoto('${id}',this)">
+ <div id="preview-${id}"></div>
+ </div>`).join("");
+
+ photoTypes.forEach(([id])=>{
+  if(photos[id])showPhoto(id);
+ });
+}
+
+function uploadPhoto(id,input){
+ const file=input.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  alert("Vælg et billede.");
+  return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const img=new Image();
+  img.onload=()=>{
+   const canvas=document.createElement("canvas");
+   const scale=Math.min(800/img.width,800/img.height,1);
+   canvas.width=Math.round(img.width*scale);
+   canvas.height=Math.round(img.height*scale);
+   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+   photos[id]=canvas.toDataURL("image/jpeg",0.7);
+   try{
+    localStorage.setItem("gymphotos",JSON.stringify(photos));
+    showPhoto(id);
+    alert("Dit billede er gemt 📸");
+   }catch(e){
+    delete photos[id];
+    alert("Billedlageret er fyldt. Slet et gammelt billede eller brug et mindre billede.");
+   }
+  };
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+function showPhoto(id){
+ document.getElementById("preview-"+id).innerHTML=
+ `<img src="${photos[id]}" alt="Progress billede">`;
+}
+
+function comparePhotos(){
+ let available=photoTypes.filter(([id])=>photos[id]);
+ if(!available.length){
+  alert("Upload først et billede!");
+  return;
+ }
+ document.getElementById("comparison").innerHTML=available.map(([id,name])=>`
+ <div><b>${name}</b>
+ <img src="${photos[id]}" style="width:100%;border-radius:10px;margin-top:8px">
+ </div>`).join("");
+}
+
+// CHECKLIST
+document.getElementById("checklist").innerHTML=[
+ "Drik vand","Varm op i 5-10 minutter",
+ "Find dine vægte","Husk håndklæde"
+ ].map(x=>`<div class="exercise"><label><input type="checkbox"> ${x}</label></div>`).join("");
+
+// PÅMINDELSER
+function saveReminder(){
+ localStorage.setItem("gymtime",document.getElementById("reminder").value);
+ document.getElementById("reminderStatus").textContent="Gemt: "+document.getElementById("reminder").value;
+}
+
+async function enableNotifications(){
+ if(!("Notification" in window)){
+  alert("Din browser understøtter ikke notifikationer.");
+  return;
+ }
+ let permission=await Notification.requestPermission();
+ document.getElementById("reminderStatus").textContent=
+ permission==="granted"?"Notifikationer er tilladt 🔔":"Notifikationer er ikke tilladt.";
+}
+
+function checkReminder(){
+ if(!("Notification" in window)||Notification.permission!=="granted")return;
+ let n=new Date();
+ if(![1,3,5].includes(n.getDay()))return;
+ let time=localStorage.getItem("gymtime")||"16:00";
+ let now=n.getHours().toString().padStart(2,"0")+":"+n.getMinutes().toString().padStart(2,"0");
+ let key=dateKey();
+ if(now===time&&localStorage.getItem("gymsent")!==key){
+  localStorage.setItem("gymsent",key);
+  new Notification("GYM TRACKER 💪",{body:"Det er træningsdag! Husk din træning 🔥"});
+ }
+}
+
+function clearData(){
+ if(confirm("Slet al træningsdata og alle progressbilleder?")){
+  localStorage.removeItem("gympro");
+  localStorage.removeItem("gymphotos");
+  localStorage.removeItem("gymsent");
+  data={};photos={};
+  renderPhotos();render();compareClear();
+ }
+}
+function compareClear(){
+ document.getElementById("comparison").innerHTML="";
+}
+
+document.getElementById("today").textContent=
+new Date().toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+document.getElementById("reminder").value=localStorage.getItem("gymtime")||"16:00";
+
+renderPhotos();
+renderWeek();
+render();
+setInterval(checkReminder,30000);
 </script>
 </body>
 </html>
